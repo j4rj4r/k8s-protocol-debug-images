@@ -36,7 +36,7 @@ jobs:
         run: echo ${{ steps.buildx.outputs.platforms }}
       -
         name: Build multi-platform
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./grpc
           file: ./grpc/Dockerfile.grpc
@@ -51,7 +51,7 @@ jobs:
           mv /tmp/.buildx-cache-new /tmp/.buildx-cache
       -
         name: Build image for security scan
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./grpc
           file: ./grpc/Dockerfile.grpc
